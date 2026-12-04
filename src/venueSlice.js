@@ -45,17 +45,16 @@ export const venueSlice = createSlice({
    
     incrementQuantity: (state, action) => {
       const { payload: index } = action;
-      if (state[index]) {
-        if ( state[index].quantity >= state[index].max) {
-          return;        }
-        state[index].quantity++;
-      }
+  
+        if ( state[index].quantity < state[index].max) {
+            state[index].quantity++;
+        }
     },
     decrementQuantity: (state, action) => {
-      const { payload: index } = action;
-      if (state[index] && state[index].quantity > 0) {
-        state[index].quantity--;
-      }
+        const { payload: index } = action;
+        if (state[index] && state[index].quantity > 0) {
+            state[index].quantity--;
+        }
     },
   },
 });
